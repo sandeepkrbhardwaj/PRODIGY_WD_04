@@ -52,9 +52,15 @@ body {
     color: var(--color-text);
     text-decoration: none;
     font-size: 1.2rem;
+    transition: var(--transition);
 }
 
 .logo span { color: var(--color-primary); }
+
+.logo:hover {
+    color: var(--color-primary);
+    transform: translateY(-1px);
+}
 
 .nav-links {
     display: flex;
@@ -70,7 +76,10 @@ body {
     transition: var(--transition);
 }
 
-.nav-links a:hover { color: var(--color-primary); }
+.nav-links a:hover {
+    color: var(--color-primary);
+    transform: translateY(-1px);
+}
 
 .nav-btn {
     text-decoration: none;
@@ -83,16 +92,20 @@ body {
     transition: var(--transition);
 }
 
-.nav-btn:hover { background: rgba(102, 252, 241, 0.1); }
+.nav-btn:hover {
+    background: rgba(102, 252, 241, 0.1);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(102, 252, 241, 0.08);
+}
 
 /* --- Hero Section --- */
 .hero {
-    min-height: 100vh;
+    min-height: 62vh;
     display: flex;
     align-items: center;
     max-width: 1200px;
     margin: 0 auto;
-    padding: 0 30px;
+    padding: 0 20px;
 }
 
 .badge {
@@ -105,6 +118,13 @@ body {
     font-family: var(--font-mono);
     font-size: 0.8rem;
     margin-bottom: 20px;
+    transition: var(--transition);
+}
+
+.badge:hover {
+    background: rgba(102, 252, 241, 0.12);
+    border-color: rgba(102, 252, 241, 0.45);
+    transform: translateY(-2px);
 }
 
 .hero h1 {
@@ -141,7 +161,11 @@ body {
     transition: var(--transition);
 }
 
-.btn-primary:hover { background: var(--color-primary-hover); }
+.btn-primary:hover {
+    background: var(--color-primary-hover);
+    transform: translateY(-3px);
+    box-shadow: 0 10px 24px rgba(102, 252, 241, 0.18);
+}
 
 .btn-secondary {
     display: inline-block;
@@ -154,15 +178,21 @@ body {
     transition: var(--transition);
 }
 
-.btn-secondary:hover { background: rgba(255, 255, 255, 0.05); }
+.btn-secondary:hover {
+    background: rgba(255, 255, 255, 0.05);
+    transform: translateY(-3px);
+    border-color: rgba(255, 255, 255, 0.22);
+}
 
 /* --- Sections Common Layout --- */
-.section { padding: 120px 30px; }
+.section { padding: 90px 30px; }
 .alt-bg { background-color: var(--color-bg-card); }
 
 .container {
     max-width: 1000px;
     margin: 0 auto;
+    padding-left: 20px;
+    padding-right: 20px;
 }
 
 .container.narrow { max-width: 700px; }
@@ -181,6 +211,11 @@ body {
     height: 1px;
     flex-grow: 1;
     background: rgba(255, 255, 255, 0.1);
+    transition: var(--transition);
+}
+
+.section-title:hover::after {
+    background: rgba(102, 252, 241, 0.35);
 }
 
 /* --- About Grid --- */
@@ -216,10 +251,21 @@ body {
     content: '▹ ';
 }
 
+.skills-list li {
+    transition: var(--transition);
+}
+
+.skills-list li:hover {
+    color: var(--color-text);
+    transform: translateX(4px);
+}
+
 .photo-frame {
     position: relative;
     max-width: 300px;
     margin: 0 auto;
+    transition: var(--transition);
+    cursor: pointer;
 }
 
 .photo-placeholder {
@@ -228,12 +274,33 @@ body {
     background: #1e2230;
     border: 1px solid rgba(102, 252, 241, 0.3);
     border-radius: 8px;
+    overflow: hidden;
     display: flex;
     align-items: center;
     justify-content: center;
-    color: var(--color-text-muted);
-    font-family: var(--font-mono);
-    font-size: 0.9rem;
+    transition: var(--transition);
+}
+
+.photo-image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 18%;
+    display: block;
+    transition: var(--transition);
+}
+
+.photo-frame:hover {
+    transform: translateY(-6px);
+}
+
+.photo-frame:hover .photo-placeholder {
+    border-color: rgba(102, 252, 241, 0.65);
+    box-shadow: 0 14px 30px rgba(0, 0, 0, 0.25);
+}
+
+.photo-frame:hover .photo-image {
+    transform: scale(1.05);
 }
 
 /* --- Experience Timeline --- */
@@ -244,6 +311,14 @@ body {
 }
 
 .timeline-item { position: relative; }
+
+.timeline-item {
+    transition: var(--transition);
+}
+
+.timeline-item:hover {
+    transform: translateX(6px);
+}
 
 .timeline-item::before {
     content: '';
@@ -295,8 +370,9 @@ body {
 }
 
 .project-card:hover {
-    transform: translateY(-5px);
-    border-color: rgba(102, 252, 241, 0.2);
+    transform: translateY(-8px);
+    border-color: rgba(102, 252, 241, 0.3);
+    box-shadow: 0 16px 34px rgba(0, 0, 0, 0.22);
 }
 
 .project-tags {
@@ -327,10 +403,17 @@ body {
     transition: var(--transition);
 }
 
+.contact-form input:hover,
+.contact-form textarea:hover {
+    border-color: rgba(102, 252, 241, 0.35);
+    background: rgba(255, 255, 255, 0.02);
+}
+
 .contact-form input:focus, 
 .contact-form textarea:focus {
     outline: none;
     border-color: var(--color-primary);
+    box-shadow: 0 0 0 3px rgba(102, 252, 241, 0.08);
 }
 
 .contact-form .btn-primary { align-self: flex-start; }
@@ -344,6 +427,29 @@ footer {
     color: var(--color-text-muted);
     font-family: var(--font-mono);
     font-size: 0.8rem;
+    transition: var(--transition);
+}
+
+footer:hover {
+    color: var(--color-text);
+    border-top-color: rgba(102, 252, 241, 0.18);
+}
+
+.contact-info {
+    display: grid;
+    gap: 8px;
+    margin-bottom: 16px;
+}
+
+.contact-info a {
+    color: var(--color-primary);
+    text-decoration: none;
+    transition: var(--transition);
+}
+
+.contact-info a:hover {
+    color: var(--color-text);
+    text-decoration: underline;
 }
 
 @media (max-width: 768px) {
